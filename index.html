@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<!-- bingkai-ra 1 pusatpantau : Pusat Pantau tetap berjalan di Google, halaman ini hanya bingkainya. -->
+<title>Pusat Pantau</title>
+<link rel="icon" type="image/png" href="/siapbk/pusat-pantau.png">
+<link rel="apple-touch-icon" href="/siapbk/pusat-pantau.png">
+<meta name="author" content="Riki Arifin, S.Psi">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(180deg,#0A0A26 0%,#24124A 38%,#143A66 68%,#08606C 100%);color:#fff;font:16px/1.5 system-ui,Arial,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s}iframe.ya{opacity:1}
+#m{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+#m img{width:72px;height:72px;object-fit:contain}h1{margin:0;font-size:24px}p{margin:0;color:#D6DEF3}
+button{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:linear-gradient(135deg,#A5F8E8,#C2B0FF);color:#0C0D2B;font:700 16px system-ui,Arial,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="m" role="status"><img src="/siapbk/pusat-pantau.png" alt=""><h1>Membuka Pusat Pantau</h1><p id="t">Mohon tunggu sebentar.</p><button id="b" type="button" hidden>Coba lagi</button></div>
+<iframe id="f" title="Pusat Pantau" allow="clipboard-write"></iframe>
+<script>
+(function () {
+  var LINK = 'https://script.google.com/macros/s/AKfycbwFq0p1rMFub6JwlGGYOAmg0ZCPvqoO_KYJA56B02Fm-16ZShkPPuwftD1Mp_FoHLYcKA/exec';
+  var f = document.getElementById('f'), b = document.getElementById('b'), t = document.getElementById('t'), jam, siap = false, akhir = 0;
+  function buka() { siap = false; akhir = Date.now(); f.className = ''; b.hidden = true; t.textContent = 'Mohon tunggu sebentar.'; f.src = LINK + '?u=' + akhir; clearTimeout(jam); jam = setTimeout(function () { if (!siap) { t.textContent = 'Belum terbuka. Periksa internet, lalu coba lagi.'; b.hidden = false; } }, 20000); }
+  b.onclick = buka;
+  // Pusat Pantau memberi tahu bahwa ia sudah tampil, atau bahwa ada versi baru dan boleh dimuat ulang.
+  addEventListener('message', function (e) {
+    if (!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (e.data === 'pp-siap') { siap = true; clearTimeout(jam); f.className = 'ya'; }
+    else if (e.data === 'pp-muat-ulang' && siap && Date.now() - akhir > 20000) buka();
+  });
+  buka();
+})();
+</script>
+</body>
+</html>
